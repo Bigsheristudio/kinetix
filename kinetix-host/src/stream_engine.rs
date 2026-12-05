@@ -213,9 +213,10 @@ impl HardwareVideoEncoder {
     fn init_hw_session(&mut self) -> Result<()> {
         #[cfg(target_os = "windows")]
         {
-            // Keep crate linkage verified across windows-capture and hwcodec.
+            // Keep windows-capture linked during zero-copy GPU capture setup.
             let _ = std::any::TypeId::of::<windows_capture::frame::Frame>();
-            let _ = hwcodec::ffmpeg::init();
+            #[cfg(feature = "encode")]
+            let _ = std::any::TypeId::of::<hwcodec::encode::Encoder>();
         }
 
         info!(
