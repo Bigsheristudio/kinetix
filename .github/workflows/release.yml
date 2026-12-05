@@ -74,6 +74,35 @@ jobs:
         run: |
           flutter create --platforms=android .
           mkdir -p assets/icons && cp ../assets/brand/kinetix_app_icon_1024.png assets/icons/app_icon.png
+          python3 - <<'EOF'
+          from pathlib import Path
+
+          root_gradle = Path("android/build.gradle")
+          root_txt = root_gradle.read_text(encoding="utf-8")
+          subprojects_block = """
+subprojects {
+    afterEvaluate { project ->
+        if (project.hasProperty('android')) {
+            project.android {
+                if (compileSdkVersion == null) {
+                    compileSdkVersion 35
+                }
+            }
+        }
+    }
+}
+"""
+          if "subprojects {" not in root_txt:
+              root_gradle.write_text(root_txt + "\n" + subprojects_block, encoding="utf-8")
+
+          app_gradle = Path("android/app/build.gradle")
+          app_txt = app_gradle.read_text(encoding="utf-8")
+          app_txt = app_txt.replace("minSdkVersion flutter.minSdkVersion", "minSdk 24")
+          app_txt = app_txt.replace("minSdk flutter.minSdkVersion", "minSdk 24")
+          app_txt = app_txt.replace("compileSdk flutter.compileSdkVersion", "compileSdk 35")
+          app_txt = app_txt.replace("targetSdk flutter.targetSdkVersion", "targetSdk 35")
+          app_gradle.write_text(app_txt, encoding="utf-8")
+          EOF
           flutter pub get
           flutter analyze
 
