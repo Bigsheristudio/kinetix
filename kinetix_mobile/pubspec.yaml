@@ -1,0 +1,23 @@
+name: kinetix_mobile
+description: Kinetix remote trackpad, media deck, and hardware-accelerated screen streamer.
+publish_to: "none"
+version: 0.5.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_webrtc: ^0.11.6
+  wakelock_plus: ^1.2.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/icons/app_icon.png
